@@ -19,13 +19,13 @@ ml Python
 
 #change working directory to submit dir
 cd $SLURM_SUBMIT_DIR
-
+mkdir $SLURM_ARRAY_TASK_ID
 #pick the right input file using $SLURM_ARRAY_TASK_ID
 INFILE=$(ls -1 *pdb | head -n $SLURM_ARRAY_TASK_ID | tail -n 1)
 
 #run python script
-python stats.py $INFILE ${INFILE}.out
+python stats.py $INFILE $SLURM_ARRAY_TASK_ID/${INFILE}.out
 
 #sanity check - log the command in the SLURM log file
-echo "./stats.py $INFILE ${INFILE}.out"
+echo "./stats.py $INFILE $SLURM_ARRAY_TASK_ID/${INFILE}.out"
 
